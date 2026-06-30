@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>With Me Semi Dining & Product</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 영어 폰트: Abhaya Libre -->
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 한글 폰트: Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Abhaya Libre"', 'serif'],
+                        serif: ['"Abhaya Libre"', 'serif'],
+                        script: ['"Abhaya Libre"', 'serif'],
+                        eng: ['"Abhaya Libre"', 'serif'],
+                        kor: ['"Pretendard"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        @font-face {
+            font-family: 'BookkMyungjo-Light';
+            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkMyungjo-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        body {
+            font-family: 'Abhaya Libre', serif;
+            font-weight: 400;
+            background-color: #080808;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100vw;
+        }
+
+        /* --- Section 1 Styles --- */
+        .bg-section {
+            position: absolute;
+            top: 0;
+            bottom: 120px;
+            left: 11.2%; 
+            width: 38.8%; 
+            background-image: url('./main_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: 0;
+            transition: width 0.1s ease-out, opacity 0.1s ease-out;
+        }
+
+        .side-fill {
+            position: absolute;
+            top: 0;
+            bottom: 120px;
+            right: 0;
+            width: 0;
+            background-color: #DBDBDB;
+            z-index: 1;
+            transition: width 0.1s ease-out;
+        }
+
+        .center-frame {
+            position: absolute;
+            top: 40px;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 821px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            z-index: 10;
+            pointer-events: none;
+            transition: width 0.1s ease-out;
+        }
+
+        @keyframes fullMove {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(5vw, 10vh); }
+            50% { transform: translate(0vw, 20vh); }
+            75% { transform: translate(-5vw, 10vh); }
+        }
+        
+        .animate-full-move { 
+            animation: fullMove 10s linear infinite; 
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                background-color: #707070;
+                box-shadow: 0 0 2px rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                opacity: 1;
+                background-color: #ffffff;
+                box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.5);
+            }
+        }
+        
+        .star-glow {
+            border-radius: 50%; 
+            background-color: #A0A0A0;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+        
+        .star-glow:nth-child(2n) { animation-duration: 3.5s; animation-delay: 0.5s; }
+        .star-glow:nth-child(3n) { animation-duration: 4.2s; animation-delay: 1.2s; }
+        .star-glow:nth-child(4n) { animation-duration: 5.1s; animation-delay: 2.8s; }
+        .star-glow:nth-child(5n) { animation-duration: 2.9s; animation-delay: 3.5s; }
+        .star-glow:nth-child(7n) { animation-duration: 4.7s; animation-delay: 0.2s; }
+        .star-glow:nth-child(11n){ animation-duration: 3.8s; animation-delay: 1.9s; }
+
+        /* --- Section 2 (Product Slider) Styles --- */
+        #product-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #080808;
+        }
+
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .bg-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.8s ease-in-out;
+            z-index: 0;
+        }
+
+        .nav-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        .nav-item.active { opacity: 1; }
+        .nav-item.inactive { opacity: 0.5; }
+        
+        .nav-dot {
+            position: absolute;
+            left: 0; 
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .nav-item.active .nav-dot {
+            transform: translateX(-50%) scale(1.4);
+            background-color: #ffffff;
+        }
+
+        /* --- Section 3 (Detail & Contact) Styles --- */
+        #bottom-container {
+            position: relative;
+            width: 1920px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            background-color: #080808;
+        }
+
+        .bg-layer-contact {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(90deg, rgba(15,15,15,1) 0%, rgba(15,15,15,0.95) 25%, rgba(15,15,15,0.7) 50%, rgba(15,15,15,0.3) 100%),
+                url('./bg4.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+</head>
+<body class="selection:bg-white selection:text-black relative">
+
+    <!-- 햄버거 메뉴 (전체 화면 기준 항상 고정) -->
+    <div class="menu-btn fixed top-[5%] left-[5%] w-[24px] h-[24px] flex flex-col justify-center gap-[6px] cursor-pointer z-[55] hover:opacity-70 transition-opacity">
+        <div class="w-full h-[1.5px] bg-white pointer-events-none"></div>
+        <div class="w-full h-[1.5px] bg-white pointer-events-none"></div>
+        <div class="w-full h-[1.5px] bg-white pointer-events-none"></div>
+    </div>
+
+    <!-- 통합 사이드바 UI -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-[60] hidden opacity-0 transition-opacity duration-500 cursor-pointer"></div>
+    <div id="sidebar" class="fixed top-0 left-0 h-full w-[217px] bg-[#000000] z-[70] transform -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] flex flex-col shadow-2xl border-r border-white/5">
+        <div class="absolute top-[5%] right-[20px] cursor-pointer z-50 p-2 hover:opacity-70 transition-opacity" id="closeBtn">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </div>
+        <div class="w-[119px] h-[30px] bg-transparent mx-auto mt-24 mb-24 relative flex justify-center items-center">
+            <img src="./logo.svg" alt="Sidebar Logo" class="w-full h-full object-contain absolute top-0 left-0" onerror="this.style.display='none';">
+        </div>
+        <nav class="flex flex-col gap-[28px] pl-[50px] text-[20px] tracking-wide mb-auto font-eng">
+            <a href="#" class="text-white hover:text-gray-400 transition-colors">Process</a>
+            <a href="#" class="text-white hover:text-gray-400 transition-colors">Shop</a>
+            <a href="#" class="text-white hover:text-gray-400 transition-colors">Brand</a>
+            <a href="#product-container" class="text-white hover:text-gray-400 transition-colors" onclick="closeSidebar()">Product</a>
+        </nav>
+        <nav class="flex flex-col gap-[20px] pl-[50px] text-[18px] tracking-wide mb-[10vh] font-eng">
+            <a href="#" class="text-white hover:text-gray-400 transition-colors">About</a>
+            <a href="#" class="text-white hover:text-gray-400 transition-colors">Contact</a>
+        </nav>
+    </div>
+
+    <!-- =============== [파트 1] 스크롤 애니메이션 트랙 (기존 1섹션 메인) =============== -->
+    <div class="w-full" style="height: calc(100vh + 1000px);">
+        <div id="firstSection" class="sticky top-0 w-full h-screen overflow-hidden bg-[#080808]">
+            <div id="bgSection" class="bg-section"></div>
+            <div id="sideFill" class="side-fill"></div>
+            <div id="centerFrame" class="center-frame"></div>
+            
+            <div id="langContainer" class="absolute top-[5%] right-[5%] text-[0.7vw] tracking-[0.1em] flex flex-col gap-[4.5vh] text-right z-20 transition-colors duration-500">
+                <div class="text-white/60 transition-colors duration-500" id="langLabel">LANGUAGE</div>
+                <div class="flex justify-end gap-[1.2vw]">
+                    <span class="text-white/100 cursor-pointer transition-colors duration-500" id="krBtn">KR</span>
+                    <span class="text-white/20 cursor-pointer hover:text-white transition-colors duration-500" id="enBtn">EN</span>
+                </div>
+            </div>
+
+            <div id="bigW" class="absolute top-[25%] left-[7.5%] text-[7vw] font-serif font-normal leading-none z-20 text-white animate-full-move">W</div>
+            <div id="bigM" class="absolute bottom-[16%] right-[10%] text-[7vw] font-serif font-normal leading-none z-20 text-white animate-full-move">M</div>
+            
+            <div class="absolute bottom-[120px] left-[11.2%] w-[3.5vw] h-[3.5vw] bg-[#e0e0e0] z-20"></div>
+
+            <div id="contentWrapper" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-[80%] z-20 pointer-events-none transition-opacity duration-300">
+                <div id="logoContainer" class="w-[93px] h-[24px] bg-transparent mb-[20vh] -mt-[250px] pointer-events-auto transition-opacity duration-300 relative flex justify-center items-center">
+                    <img src="./logo.svg" alt="Logo" class="w-full h-full object-contain absolute top-0 left-0" onerror="this.style.display='none';">
+                </div>
+                
+                <h2 id="aboutUsText" class="font-serif text-[67px] text-white whitespace-nowrap opacity-0 transition-opacity duration-300 pointer-events-none tracking-[0.5em] leading-[1.2] mt-0 mb-0">
+                    ABOUT US
+                </h2>
+
+                <div id="subContent" class="flex flex-col items-center w-full transition-opacity duration-300 mt-0">
+                    <h1 id="titleText" class="font-serif text-[1.8vw] tracking-[0.05em] mb-[2vh] text-white whitespace-nowrap transition-opacity duration-300">
+                        WITH ME SEMI DINING RESTAURANT
+                    </h1>
+                    <p class="text-[0.75vw] tracking-[0.08em] mb-[1.8vh] text-white/90">
+                        EXPERIENCE TIME MOVING AT A GENTLER PACE.
+                    </p>
+                    <p class="text-[0.55vw] tracking-[0.15em] text-white/60">
+                        WITH ME STAY HERE
+                    </p>
+                </div>
+            </div>
+
+            <div class="absolute top-[41.5%] right-[215px] w-[1.1vw] h-[1.1vw] bg-white z-20 transition-opacity duration-500" id="menuSquare"></div>
+            <div class="absolute top-[46%] right-[50px] flex flex-col gap-[0.6vh] text-[1.05vw] tracking-[0.1em] z-20 text-right transition-colors duration-500" id="rightMenuLinks">
+                <a href="#" class="hover:text-gray-300 transition-colors" id="aboutLink">ABOUT US</a>
+                <a href="#" class="hover:text-gray-300 transition-colors" id="contactLink">CONTACT</a>
+            </div>
+
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center z-20">
+                <div class="relative w-[2px] h-[16vh]">
+                    <span class="absolute bottom-[10vh] left-1/2 -translate-x-1/2 -rotate-90 origin-center text-[0.8vw] tracking-[0.1em] whitespace-nowrap text-white">ENJOY</span>
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[8px] h-[6vh] bg-white"></div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-[5%] right-[5%] text-[0.65vw] tracking-[0.1em] text-white/80 z-20 transition-colors duration-500" id="copyright">ⓒJIN</div>
+        </div>
+    </div>
+
+    <!-- =============== [파트 2] 정밀 그리드 영역 =============== -->
+    <div id="section2" class="w-full bg-[#0B0B0B] relative flex flex-col font-serif overflow-hidden z-20 px-[5vw] xl:px-[240px]">
+        <div class="w-full relative flex flex-col pt-[80px] pb-[80px]">
+            <!-- 세로선 4개 -->
+            <div class="absolute left-[0%] top-0 bottom-0 w-[1px] bg-[#5E5E5E] z-0 pointer-events-none"></div>
+            <div class="absolute left-[33.33%] top-0 bottom-0 w-[1px] bg-[#5E5E5E] z-0 pointer-events-none"></div>
+            <div class="absolute left-[66.66%] top-0 bottom-0 w-[1px] bg-[#5E5E5E] z-0 pointer-events-none"></div>
+            <div class="absolute left-[100%] top-0 bottom-0 w-[1px] bg-[#5E5E5E] z-0 pointer-events-none"></div>
+
+            <div class="relative w-full h-[30px] flex text-white/70 text-[12px] md:text-[14px] tracking-[0.15em] z-10 mb-[60px]">
+                <div class="w-[33.33%] h-full flex justify-between items-center px-[20px]">
+                    <span>WORTH</span><span>THE</span>
+                </div>
+                <div class="w-[33.33%] h-full flex justify-center items-center">
+                    <span>TIME</span>
+                </div>
+                <div class="w-[33.33%] h-full flex justify-between items-center px-[20px]">
+                    <span>YOU</span><span>SPEND</span>
+                </div>
+            </div>
+
+            <!-- H-Line 1 -->
+            <div class="relative w-full h-[1px] z-10 mb-[80px]">
+                <div class="absolute top-0 left-[-30px] right-[-30px] h-[1px] bg-[#5E5E5E]"></div>
+                <div class="absolute top-1/2 left-[0%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[33.33%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[66.66%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[100%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+            </div>
+
+            <div class="w-full flex justify-center z-10 mb-[80px]">
+                <h3 class="px-[40px] py-2 text-white text-[3.5vw] md:text-[42px] font-serif leading-snug text-center tracking-wide">
+                    MAY THE TIME YOU SPEND<br>HERE BE MEANINGFUL
+                </h3>
+            </div>
+
+            <!-- H-Line 2 -->
+            <div class="relative w-full h-[1px] z-10 mb-[100px]">
+                <div class="absolute top-0 left-[-30px] w-[calc(33.33%+60px)] h-[1px] bg-[#5E5E5E]"></div>
+                <div class="absolute top-1/2 left-[0%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[33.33%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+            </div>
+
+            <!-- Logo Area -->
+            <div class="w-full flex justify-center z-10 mb-[80px]">
+                <div class="bg-[#0B0B0B] px-[20px] flex justify-center items-center">
+                    <div class="w-[337px] h-[87px] bg-transparent relative flex justify-center items-center">
+                        <img src="./logo.svg" alt="Logo" class="w-full h-full object-contain absolute top-0 left-0" onerror="this.style.display='none';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Images & H-Line 3 -->
+            <div class="relative w-full flex justify-center items-center gap-[30px] mb-[40px] py-[20px] z-10">
+                <div class="absolute top-1/2 left-0 w-full h-[1px] -translate-y-1/2 z-0 pointer-events-none">
+                    <div class="absolute top-0 left-[-30px] w-[calc(50%+30px-296.5px)] h-[1px] bg-[#5E5E5E]"></div>
+                    <div class="absolute top-0 right-[-30px] w-[calc(50%+30px-296.5px)] h-[1px] bg-[#5E5E5E]"></div>
+                    <div class="absolute top-1/2 left-[0%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                    <div class="absolute top-1/2 left-[100%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                </div>
+                
+                <div class="w-[159px] h-[196px] bg-transparent shrink-0 z-10 relative overflow-hidden">
+                    <!-- 첫 번째 이미지 -->
+                    <img src="./gall1.jpg" alt="Gallery Image 1" class="w-full h-full object-cover" onerror="this.style.backgroundColor='#DBDBDB';">
+                </div>
+                <div class="w-[215px] h-[299px] bg-transparent shrink-0 z-10 relative overflow-hidden">
+                    <!-- 두 번째 이미지 (중앙 큰 박스) -->
+                    <img src="./gall2.jpg" alt="Gallery Image 2" class="w-full h-full object-cover" onerror="this.style.backgroundColor='#DBDBDB';">
+                </div>
+                <div class="w-[159px] h-[196px] bg-transparent shrink-0 z-10 relative overflow-hidden">
+                    <!-- 세 번째 이미지 -->
+                    <img src="./gall3.jpg" alt="Gallery Image 3" class="w-full h-full object-cover" onerror="this.style.backgroundColor='#DBDBDB';">
+                </div>
+            </div>
+
+            <h2 class="mx-auto w-fit px-[30px] py-[10px] text-white text-[4.5vw] md:text-[56px] font-serif font-bold text-center leading-[1.15] mb-[24px] tracking-wide z-10">
+                WE VALUE THE<br>TIME WE SHARE
+            </h2>
+
+            <p class="mx-auto w-fit px-[30px] py-[10px] text-white/80 text-[18px] text-center leading-[1.8] mb-[60px] tracking-wide z-10" style="font-family: 'BookkMyungjo-Light', serif;">
+                With Me는 저녁의 부드러운 빛 아래, 세상에 소음으로 부터 벗어나<br>
+                편안히 머무를 수 있는 공간을 만들고자 합니다.
+            </p>
+
+            <div class="w-full flex justify-center mb-[80px] z-10">
+                <div class="px-[20px] py-[5px]">
+                    <a href="#" class="text-white text-[12px] tracking-[0.25em] border-b border-transparent hover:border-white transition-colors pb-[2px]">MORE</a>
+                </div>
+            </div>
+
+            <!-- H-Line 4 -->
+            <div class="relative w-full h-[1px] z-10 mb-[80px]">
+                <div class="absolute top-0 left-[-30px] right-[-30px] h-[1px] bg-[#5E5E5E]"></div>
+                <div class="absolute top-1/2 left-[0%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[33.33%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[66.66%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[100%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+            </div>
+
+            <div class="w-full flex justify-center z-10 mb-[80px]">
+                <h3 class="px-[40px] py-2 text-white text-[3.5vw] md:text-[42px] font-serif leading-snug text-center tracking-wide">
+                    MAY THE TIME YOU SPEND<br>HERE BE MEANINGFUL
+                </h3>
+            </div>
+
+            <!-- H-Line 5 -->
+            <div class="relative w-full h-[1px] z-10 mb-[60px]">
+                <div class="absolute top-0 right-[-30px] w-[calc(33.33%+60px)] h-[1px] bg-[#5E5E5E]"></div>
+                <div class="absolute top-1/2 left-[66.66%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+                <div class="absolute top-1/2 left-[100%] -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] star-glow"></div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="relative w-full h-[30px] flex text-white/70 text-[12px] md:text-[14px] tracking-[0.15em] z-10">
+                <div class="w-[33.33%] h-full flex justify-between items-center px-[20px]">
+                    <span>WORTH</span><span>THE</span>
+                </div>
+                <div class="w-[33.33%] h-full flex justify-center items-center">
+                    <span>TIME</span>
+                </div>
+                <div class="w-[33.33%] h-full flex justify-between items-center px-[20px]">
+                    <span>YOU</span><span>SPEND</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =============== [파트 3] 메인 프로덕트 슬라이더 영역 =============== -->
+    <div id="product-container">
+        
+        <!-- 배경 이미지 슬라이드 -->
+        <div id="bg-0" class="bg-slide opacity-0" style="background-image: url('./bg_wine.png');"></div>
+        <div id="bg-1" class="bg-slide opacity-100" style="background-image: url('./bg_ap.jpg');"></div>
+        <div id="bg-2" class="bg-slide opacity-0" style="background-image: url('./bg_life.jpg');"></div>
+        <div id="bg-3" class="bg-slide opacity-0" style="background-image: url('./bg_coaster.jpg');"></div>
+
+        <div class="bg-overlay"></div>
+
+        <!-- UI 및 콘텐츠 영역 -->
+        <div class="absolute inset-0 z-20">
+            
+            <!-- 좌측 중앙 페이지네이션 -->
+            <div class="absolute left-[6.7vw] top-[50%] -translate-y-1/2 h-[30vh]">
+                <div class="absolute left-[0px] top-[-2vh] bottom-[-2vh] w-[2px] bg-white/40"></div>
+                
+                <div class="flex flex-col justify-between h-full relative">
+                    <div class="nav-item inactive" data-index="0">
+                        <div class="nav-dot"></div>
+                        <span class="ml-[40px] font-eng text-[clamp(16px,1.25vw,22px)] text-white tracking-wide">Signature Wine</span>
+                    </div>
+                    <div class="nav-item active" data-index="1">
+                        <div class="nav-dot"></div>
+                        <span class="ml-[40px] font-eng text-[clamp(16px,1.25vw,22px)] text-white tracking-wide">Apparel</span>
+                    </div>
+                    <div class="nav-item inactive" data-index="2">
+                        <div class="nav-dot"></div>
+                        <span class="ml-[40px] font-eng text-[clamp(16px,1.25vw,22px)] text-white tracking-wide">Life Style</span>
+                    </div>
+                    <div class="nav-item inactive" data-index="3">
+                        <div class="nav-dot"></div>
+                        <span class="ml-[40px] font-eng text-[clamp(16px,1.25vw,22px)] text-white tracking-wide">Coaster</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메인 타이포그래피 -->
+            <div class="absolute left-[50vw] top-[333px] flex flex-col gap-[17px]">
+                <h1 class="font-eng text-[150px] leading-[0.95] text-white tracking-normal m-0 p-0 drop-shadow-2xl">
+                    WITH ME
+                </h1>
+                <h1 class="font-eng text-[150px] leading-[0.95] text-white tracking-normal m-0 p-0 drop-shadow-2xl">
+                    PRODUCT
+                </h1>
+            </div>
+
+            <!-- 하단 한국어 텍스트 영역 -->
+            <div class="absolute left-[50vw] bottom-[12vh] flex flex-col items-start z-20">
+                <p class="font-kor text-white/90 text-[clamp(12px,0.83vw,16px)] leading-[1.8] font-normal tracking-[0.02em] drop-shadow-lg m-0 p-0 whitespace-nowrap">
+                    With Me의 제품들은 공간에서의 저녁을 일상으로 이어가기 위해 만들어졌습니다.<br>
+                    테이블 위에 놓이거나, 밤에 불이 켜지거나, 공간 밖으로 이어질 때에도 이 제품들이 서두르지 않아도 괜찮은 순간을 기억하게 하기를 바랍니다.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =============== [파트 4] 추가 상세 영역 (Wine, Coaster, Contact) =============== -->
+    <div id="bottom-container">
+        
+        <!-- 와인 섹션 -->
+        <section class="relative w-[1920px] h-[1080px] shrink-0 overflow-hidden bg-cover bg-center" style="background-image: url('./');">
+            <div class="bg-overlay"></div>
+            <div class="relative z-30 flex w-full h-full">
+                <!-- 왼쪽 여백 -->
+                <div class="w-[217px] shrink-0"></div>
+                <!-- 중앙 메인 이미지 박스 -->
+                <div class="w-[765px] h-full bg-cover bg-center" style="background-image: url('./Wine3.jpg');"></div>
+                <!-- 우측 콘텐츠 영역 -->
+                <div class="flex-1 relative h-full">
+                    <div class="absolute left-[90px] top-[270px] flex flex-col items-start text-white z-20">
+                        <span class="font-eng text-[34px] leading-none tracking-wider mb-[14px]">N.01</span>
+                        <span class="font-eng text-[16px] leading-none text-white/70 tracking-wide mb-[80px]">Signature Wine</span>
+                        
+                        <p class="font-kor text-[16px] text-white/90 leading-[1.8] tracking-[0.02em] mb-[32px] whitespace-nowrap">
+                            <span class="text-[20px] block mb-[4px]">With Me의 와인은</span>
+                            맛을 드러내기보다 저녁의 흐름에 자연스럽게<br>
+                            스며들기를 바라는 마음으로 준비했습니다
+                        </p>
+                        
+                        <div class="flex gap-[12px] mb-[70px]">
+                            <div class="w-[16px] h-[16px] bg-[#911313] border border-white/10 cursor-pointer shadow-sm"></div>
+                            <div class="w-[16px] h-[16px] bg-[#FFFFFF] border border-white/20 cursor-pointer shadow-sm"></div>
+                        </div>
+                        
+                        <span class="font-eng text-[22px] leading-none tracking-wide mb-[80px]">₩ 47,900</span>
+                        
+                        <button class="relative group font-eng text-[20px] leading-none text-white/90 pb-[6px] w-fit tracking-wide cursor-pointer">
+                            Add to cart
+                            <span class="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 ease-out group-hover:w-full group-active:w-full"></span>
+                        </button>
+                    </div>
+
+                    <div class="absolute top-[90px] right-[280px] w-[130px] h-[400px] pointer-events-none shadow-lg">
+                        <img src="./wine2.jpg" alt="Wine Sub Image 1" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="absolute bottom-[40px] right-[100px] w-[460px] h-[360px] pointer-events-none shadow-lg">
+                        <img src="./wine1.jpg" alt="Wine Sub Image 2" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 코스터 섹션 -->
+        <section class="relative w-[1920px] h-[1080px] shrink-0 overflow-hidden bg-cover bg-center" style="background-image: url('./');">
+            <div class="bg-overlay"></div>
+            <div class="relative z-30 flex w-full h-full">
+                <!-- 왼쪽 여백 -->
+                <div class="w-[217px] shrink-0"></div>
+                <!-- 중앙 메인 이미지 박스 -->
+                <div class="w-[765px] h-full bg-cover bg-center" style="background-image: url('./coaster3.jpg');"></div>
+                <!-- 우측 콘텐츠 영역 -->
+                <div class="flex-1 relative h-full">
+                    <div class="absolute left-[90px] top-[270px] flex flex-col items-start text-white z-20">
+                        <span class="font-eng text-[34px] leading-none tracking-wider mb-[14px]">N.02</span>
+                        <span class="font-eng text-[16px] leading-none text-white/70 tracking-wide mb-[80px]">Signature Coaster</span>
+                        
+                        <p class="font-kor text-[16px] text-white/90 leading-[1.8] tracking-[0.02em] mb-[32px] whitespace-nowrap">
+                            <span class="text-[20px] block mb-[4px]">With Me의 코스터는</span>
+                            눈에 띄지 않지만<br>
+                            저녁의 분위기를 끝까지 지켜주는 역할을 합니다<br>
+                            잔과 테이블 사이를 이어주길 바랍니다
+                        </p>
+                        
+                        <div class="flex gap-[12px] mb-[70px]">
+                            <div class="w-[16px] h-[16px] bg-[#E9E2DD] border border-white/10 cursor-pointer shadow-sm"></div>
+                            <div class="w-[16px] h-[16px] bg-[#465C4C] border border-white/20 cursor-pointer shadow-sm"></div>
+                        </div>
+                        
+                        <span class="font-eng text-[22px] leading-none tracking-wide mb-[80px]">₩ 47,900</span>
+                        
+                        <button class="relative group font-eng text-[20px] leading-none text-white/90 pb-[6px] w-fit tracking-wide cursor-pointer">
+                            Add to cart
+                            <span class="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 ease-out group-hover:w-full group-active:w-full"></span>
+                        </button>
+                    </div>
+
+                    <div class="absolute top-[90px] right-[180px] w-[408px] h-[393px] pointer-events-none shadow-lg">
+                        <img src="./coaster1.png" alt="Coaster Sub Image 1" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="absolute bottom-[40px] right-[100px] w-[460px] h-[360px] pointer-events-none shadow-lg">
+                        <img src="./coaster2.png" alt="Coaster Sub Image 2" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 연락처 섹션 -->
+        <section class="relative w-[1920px] h-[950px] shrink-0 overflow-hidden bg-[#0c0c0c] font-eng text-white">
+            <div class="bg-layer-contact"></div>
+            <div class="absolute inset-0 z-10">
+                <div class="absolute bottom-[60px] left-[60px]">
+                    <a href="#" class="text-[20px] tracking-wider hover:opacity-70 transition-opacity">Share</a>
+                </div>
+
+                <div class="absolute top-[60px] right-[60px] flex flex-col items-end">
+                    <span class="text-[14px] tracking-[0.2em] mb-[24px] font-kor">LANGUAGE</span>
+                    <div class="flex gap-[16px] text-[16px] tracking-widest font-eng">
+                        <a href="#" class="opacity-100 hover:opacity-70 transition-opacity">KR</a>
+                        <a href="#" class="opacity-40 hover:opacity-100 transition-opacity">EN</a>
+                    </div>
+                </div>
+
+                <div class="absolute left-[220px] top-[50%] -translate-y-1/2 text-[170px] leading-none opacity-90 select-none">C</div>
+                <div class="absolute right-[480px] top-[100px] text-[170px] leading-none opacity-90 select-none">O</div>
+
+                <div class="absolute left-[520px] top-[220px]">
+                    <h1 class="text-[64px] tracking-[0.3em] font-normal leading-none font-eng">CONTACT</h1>
+                </div>
+
+                <div class="absolute top-[40px] bottom-[40px] left-1/2 -translate-x-1/2 w-[300px] border border-white/30 pointer-events-none">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[4px] h-[100px] bg-white"></div>
+                    <div class="absolute top-[115px] left-1/2 -translate-x-1/2 vertical-text tracking-[0.1em] text-[0.8vw]">
+                        CONTACT
+                    </div>
+                    
+                    <div class="absolute bottom-[40px] left-1/2 -translate-x-1/2 w-[94px] h-[24px] bg-transparent flex justify-center items-center pointer-events-auto">
+                        <img src="./logo.svg" alt="Logo" class="w-full h-full object-contain absolute top-0 left-0" onerror="this.style.display='none';">
+                    </div>
+                </div>
+
+                <div class="absolute left-[525px] top-[360px] w-[300px]">
+                    <h2 class="text-[17px] tracking-[0.4em] uppercase mb-[60px] font-eng">CONTACT ADRESS</h2>
+                    
+                    <div class="flex flex-col gap-[36px] text-[16px] font-normal text-[#DADADA] tracking-wider font-eng">
+                        <p>South Korea</p>
+                        <div class="flex">
+                            <span class="w-[85px]">Yeonnam</span>
+                            <span class="w-[45px]">YN</span>
+                            <span>00000</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-[50px]">123</span>
+                            <span class="w-[75px]">MAPO</span>
+                            <span class="w-[40px]">1st</span>
+                            <span>Street</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute left-[975px] top-[360px]">
+                    <h2 class="text-[17px] tracking-[0.4em] uppercase mb-[60px] font-eng">CONTACT DETAILS</h2>
+                    
+                    <div class="flex flex-col gap-[36px] text-[16px] font-normal text-[#ffffff] tracking-wider font-eng">
+                        <p><span class="mr-2">Phone:</span> +82 (010)-4496-1384</p>
+                        <p><span class="mr-2">Email:</span> kimjin0258@gmail.com</p>
+                        <p><span class="mr-2">Instagram:</span> jxx_0x_</p>
+                    </div>
+                </div>
+
+                <div class="absolute right-[360px] top-[50%] -translate-y-1/2 flex flex-col gap-[45px] items-start font-eng">
+                    <a href="#" class="relative group inline-block text-[22px] tracking-wider pb-[8px] hover:text-white/70 transition-colors">
+                        View
+                        <span class="absolute left-0 bottom-0 w-0 h-[1.5px] bg-white transition-all duration-300 ease-out group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="relative group inline-block text-[22px] tracking-wider pb-[8px] hover:text-white/70 transition-colors">
+                        Go map
+                        <span class="absolute left-0 bottom-0 w-0 h-[1.5px] bg-white transition-all duration-300 ease-out group-hover:w-full"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 푸터 섹션 ==================== -->
+        <footer class="w-full bg-[#121212] pt-[80px] pb-[40px] px-[60px] text-white">
+            <div class="w-full mx-auto">
+                <div class="grid grid-cols-4 gap-8 mb-[60px]">
+                    <div class="flex flex-col gap-6">
+                        <h2 class="text-2xl font-bold tracking-widest font-eng">WITH ME</h2>
+                        <p class="text-[14px] leading-relaxed text-[#888888] font-kor">
+                            미각을 넘어 후각과 시각으로 이어지는<br>감각적인 다이닝 경험을 선사합니다.
+                        </p>
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <h3 class="text-[12px] font-bold tracking-[0.2em] text-[#FFFFFF] uppercase font-kor">LOCATION</h3>
+                        <div class="text-[14px] text-[#888888] flex flex-col gap-2 font-kor">
+                            <p>서울시 마포구 연남 00-0</p>
+                            <p>T. 02-1234-5678</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <h3 class="text-[12px] font-bold tracking-[0.2em] text-[#FFFFFF] uppercase font-kor">HOURS</h3>
+                        <div class="text-[14px] text-[#888888] flex flex-col gap-2 font-kor">
+                            <p>Tue - Sun : 12:00 - 22:00</p>
+                            <p>Break : 15:00 - 18:00</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <h3 class="text-[12px] font-bold tracking-[0.2em] text-[#FFFFFF] uppercase font-kor">CONNECT</h3>
+                        <div class="text-[14px] text-[#888888] flex flex-col gap-2 font-kor">
+                            <a href="#" class="hover:text-white transition">Instagram</a>
+                            <a href="#" class="hover:text-white transition">Catchtable</a>
+                            <a href="#" class="hover:text-white transition">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full h-[1px] bg-white/10 mb-[40px]"></div>
+
+                <div class="flex justify-between items-center text-[11px] text-[#888888] font-kor">
+                    <div class="flex gap-6">
+                        <span>(주)위드미</span>
+                        <span>대표이사 유용진</span>
+                        <span>사업자등록번호 123-45-67890</span>
+                    </div>
+                    <div class="flex items-center gap-8 text-[#888888]">
+                        <span>© 2026 WITH ME Dining. All rights reserved.</span>
+                        <a href="#" class="border border-[#555555] text-[#555555] px-4 py-1 hover:bg-white hover:text-black transition">TOP</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- =============== 스크립트 모음 =============== -->
+    <script>
+        /* --- 1. 통합 사이드바 제어 스크립트 --- */
+        const menuBtns = document.querySelectorAll('.menu-btn'); // 모든 햄버거 버튼 공통 제어
+        const closeBtn = document.getElementById('closeBtn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebarOverlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                sidebarOverlay.classList.remove('opacity-0');
+                sidebar.classList.remove('-translate-x-full');
+            });
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('opacity-0');
+            setTimeout(() => {
+                sidebarOverlay.classList.add('hidden');
+            }, 500);
+        }
+
+        menuBtns.forEach(btn => btn.addEventListener('click', openSidebar));
+        closeBtn.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        /* --- 2. 1섹션 스크롤 애니메이션 스크립트 --- */
+        const centerFrame = document.getElementById('centerFrame');
+        const bgSection = document.getElementById('bgSection');
+        const sideFill = document.getElementById('sideFill');
+        const langLabel = document.getElementById('langLabel');
+        const krBtn = document.getElementById('krBtn');
+        const enBtn = document.getElementById('enBtn');
+        const titleText = document.getElementById('titleText');
+        const aboutUsText = document.getElementById('aboutUsText');
+        const aboutLink = document.getElementById('aboutLink');
+        const contactLink = document.getElementById('contactLink');
+        const bigM = document.getElementById('bigM');
+        const copyright = document.getElementById('copyright');
+        const menuSquare = document.getElementById('menuSquare');
+
+        window.addEventListener('scroll', () => {
+            const startWidth = 821;
+            const minWidth = 300; 
+            const startBgWidthPercent = 38.8;
+            const startBgWidthPx = window.innerWidth * (startBgWidthPercent / 100);
+            const targetBgWidth = window.innerWidth * 0.55; 
+
+            let scrollValue = window.scrollY;
+            const maxScroll = 1000; 
+            
+            const progress = Math.min(scrollValue / maxScroll, 1);
+
+            if(centerFrame && bgSection && sideFill) {
+                const newWidth = startWidth - ((startWidth - minWidth) * progress);
+                centerFrame.style.width = `${newWidth}px`;
+
+                const newBgWidth = startBgWidthPx + ((targetBgWidth - startBgWidthPx) * progress);
+                bgSection.style.width = `${newBgWidth}px`;
+
+                const fillWidth = progress * 300;
+                sideFill.style.width = `${fillWidth}px`;
+
+                bgSection.style.opacity = 0.3 + (0.3 * progress);
+            }
+
+            if (progress >= 0.95) {
+                titleText.style.opacity = '0';
+                aboutUsText.style.opacity = '1';
+                menuSquare.style.opacity = '0';
+                langLabel.style.color = 'rgba(0, 0, 0, 0.6)';
+                krBtn.style.color = '#000000';
+                enBtn.style.color = 'rgba(0, 0, 0, 0.2)';
+                aboutLink.style.color = '#000000';
+                contactLink.style.color = '#000000';
+                bigM.style.color = '#000000';
+                copyright.style.color = 'rgba(0, 0, 0, 0.4)';
+            } else {
+                titleText.style.opacity = '1';
+                aboutUsText.style.opacity = '0';
+                menuSquare.style.opacity = '1';
+                langLabel.style.color = 'rgba(255, 255, 255, 0.6)';
+                krBtn.style.color = '#ffffff';
+                enBtn.style.color = 'rgba(255, 255, 255, 0.2)';
+                aboutLink.style.color = '#ffffff';
+                contactLink.style.color = '#ffffff';
+                bigM.style.color = '#ffffff';
+                copyright.style.color = 'rgba(255, 255, 255, 0.8)';
+            }
+        });
+
+        /* --- 3. 프로덕트(슬라이더) 배경 이미지 전환 스크립트 --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            let currentIndex = 1; 
+
+            function changeSection(index) {
+                if (index === currentIndex) return;
+
+                for(let i = 0; i < navItems.length; i++) {
+                    const bg = document.getElementById(`bg-${i}`);
+                    if(bg) {
+                        bg.classList.remove('opacity-100');
+                        bg.classList.add('opacity-0');
+                    }
+                }
+
+                const activeBg = document.getElementById(`bg-${index}`);
+                if(activeBg) {
+                    activeBg.classList.remove('opacity-0');
+                    activeBg.classList.add('opacity-100');
+                }
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    item.classList.add('inactive');
+                });
+                
+                navItems[index].classList.remove('inactive');
+                navItems[index].classList.add('active');
+
+                currentIndex = index;
+            }
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    changeSection(index);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
